@@ -137,12 +137,8 @@ public class ContactCard
             // null, or an object of another class.
             return false;
         ContactCard other = (ContactCard) object;
-        if (email == null)
-            // No email: equal only if the other one has no email either.
-            return other.email == null;
-        else
-            // Compare the texts, not the references.
-            return email.equals(other.email);
+        // Compare the texts, not the references.
+        return email.equals(other.email);
     }
 
     /**

@@ -167,14 +167,9 @@ public class StudentRecord
             // null, or an object of another class.
             return false;
         StudentRecord other = (StudentRecord) obj;
-        if (theoryMark != other.theoryMark || labMark != other.labMark)
-            return false;
-        if (name == null)
-            // No name: equal only if the other one has no name either.
-            return other.name == null;
-        else
-            // Compare the texts, not the references.
-            return name.equals(other.name);
+        // Texts are compared with equals, not ==.
+        return name.equals(other.name) && theoryMark == other.theoryMark
+                && labMark == other.labMark;
     }
 
     /**

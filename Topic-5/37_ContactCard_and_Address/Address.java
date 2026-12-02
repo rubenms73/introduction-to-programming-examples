@@ -134,26 +134,9 @@ public class Address
             // null, or an object of another class.
             return false;
         Address other = (Address) obj;
-        return sameText(postalCode, other.postalCode) && sameText(street, other.street)
-                && sameText(city, other.city);
-    }
-
-    /**
-     * Compares two texts that may be null, as equals does for each of the
-     * three values of the address.
-     *
-     * @param a a text, or null
-     * @param b another text, or null
-     * @return true if both are null or both hold the same text
-     */
-    private static boolean sameText(String a, String b)
-    {
-        if (a == null)
-            // No text: equal only if the other one has no text either.
-            return b == null;
-        else
-            // Compare the texts, not the references.
-            return a.equals(b);
+        // Texts are compared with equals, not ==.
+        return postalCode.equals(other.postalCode) && street.equals(other.street)
+                && city.equals(other.city);
     }
 
     /**

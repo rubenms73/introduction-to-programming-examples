@@ -163,12 +163,8 @@ public class Book
             // null, or an object of another class.
             return false;
         Book other = (Book) object;
-        if (isbn == null)
-            // No ISBN: equal only if the other one has no ISBN either.
-            return other.isbn == null;
-        else
-            // Compare the texts, not the references.
-            return isbn.equals(other.isbn);
+        // Compare the texts, not the references.
+        return isbn.equals(other.isbn);
     }
 
     /**

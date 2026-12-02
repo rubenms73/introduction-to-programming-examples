@@ -149,14 +149,8 @@ public class BankAccount
             // null, or an object of another class.
             return false;
         BankAccount other = (BankAccount) obj;
-        if (balance != other.balance)
-            return false;
-        if (holder == null)
-            // No holder: equal only if the other one has no holder either.
-            return other.holder == null;
-        else
-            // Compare the texts, not the references.
-            return holder.equals(other.holder);
+        // Texts are compared with equals, not ==.
+        return holder.equals(other.holder) && balance == other.balance;
     }
 
     /**
