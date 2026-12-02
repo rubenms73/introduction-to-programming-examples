@@ -7,8 +7,9 @@ metres; zero means that a measurement is unknown.
 ## What it shows
 
 - **`String` attributes** together with numeric ones.
-- **Constructor chaining with `this(...)`.** The constructor without parameters
-  creates a patient whose data are unknown.
+- **Constructor chaining with `this()`.** The constructor without parameters
+  creates a patient whose data are unknown, and the general constructor calls it
+  first, so a `null` text keeps the empty default.
 - **Setters that filter values.** `setWeight` and `setHeight` ignore negative
   values, and the constructor calls them for that reason.
 - **A method that computes a result:** `bmi()`. The caller checks that weight

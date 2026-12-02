@@ -22,12 +22,16 @@ public class Patient
     /** Creates a patient whose data are unknown. */
     public Patient()
     {
-        this("", "", 0, 0, "");
+        firstName = "";
+        lastName = "";
+        weight = 0;
+        height = 0;
+        memberNumber = "";
     }
 
     /**
-     * Creates a patient with the given data. A negative weight or height
-     * is ignored and stays unknown (zero).
+     * Creates a patient with the given data. A null text keeps the empty
+     * default, and a negative weight or height stays unknown (zero).
      *
      * @param firstName the first name
      * @param lastName the last name
@@ -39,11 +43,15 @@ public class Patient
             double weight, double height,
             String memberNumber)
     {
-        this.firstName = firstName;
-        this.lastName = lastName;
+        this();
+        if (firstName != null)
+            this.firstName = firstName;
+        if (lastName != null)
+            this.lastName = lastName;
         setWeight(weight);   // the setters filter the values
         setHeight(height);
-        this.memberNumber = memberNumber;
+        if (memberNumber != null)
+            this.memberNumber = memberNumber;
     }
 
     /**
@@ -165,12 +173,8 @@ public class Patient
             // null, or an object of another class.
             return false;
         Patient other = (Patient) obj;
-        if (memberNumber == null)
-            // No number: equal only if the other one has no number either.
-            return other.memberNumber == null;
-        else
-            // Compare the texts, not the references.
-            return memberNumber.equals(other.memberNumber);
+        // Compare the texts, not the references.
+        return memberNumber.equals(other.memberNumber);
     }
 
     /**
