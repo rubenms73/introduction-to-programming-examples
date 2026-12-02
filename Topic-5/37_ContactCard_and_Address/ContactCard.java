@@ -2,9 +2,8 @@
  * A contact with a name, an email and an address. The card keeps its own
  * copy of the address, so changes to the original object or to the
  * returned copies do not affect it.
- * The constructor arguments must satisfy the preconditions of the
- * exercise. Invalid setter values leave the previous valid state
- * unchanged.
+ * Invalid values are ignored: the constructors keep the default ones
+ * and the setters keep the previous ones.
  */
 public class ContactCard
 {
@@ -17,18 +16,45 @@ public class ContactCard
     /** The address; it is a copy that only this card uses. */
     private Address address;
 
+    /** Creates the default card: "Unknown" name and email, default address. */
+    public ContactCard()
+    {
+        name = "Unknown";
+        email = "Unknown";
+        address = new Address();
+    }
+
     /**
      * Creates a contact card.
      *
-     * @param name the name, not null or empty
-     * @param email the email, not null or empty
-     * @param address the address, not null; it is copied
+     * @param name the name; if it is null or empty, the default is kept
+     * @param email the email; if it is null or empty, the default is kept
+     * @param address the address, which is copied; if it is null, the default is kept
      */
     public ContactCard(String name, String email, Address address)
     {
+        this();
         setName(name);
         setEmail(email);
         setAddress(address);
+    }
+
+    /**
+     * Copy constructor: creates a card equal to other. If other is
+     * null, the result is the default card.
+     *
+     * @param other the card to copy
+     */
+    public ContactCard(ContactCard other)
+    {
+        this();
+        if (other != null)
+        {
+            name = other.name;
+            email = other.email;
+            // Deep copy: the new card gets its own address
+            address = new Address(other.address);
+        }
     }
 
     /**

@@ -16,5 +16,11 @@ public class Main
         System.out.println("first equals second: " + first.equals(second));
         second.setTheoryMark(6);
         System.out.println("After updating the theory mark: " + second.report());
+
+        // Default and copy constructors
+        System.out.println("Default record: " + new StudentRecord());
+        StudentRecord copy = new StudentRecord(second);
+        copy.setLabMark(2);
+        System.out.println("After changing the copy, second: " + second);
     }
 }

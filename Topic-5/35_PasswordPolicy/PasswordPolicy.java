@@ -1,9 +1,8 @@
 /**
  * The rules that a password must follow: a minimum length and,
  * optionally, an uppercase letter, a lowercase letter and a digit.
- * The constructor arguments must satisfy the preconditions of the
- * exercise. Invalid setter values leave the previous valid state
- * unchanged.
+ * Invalid values are ignored: the constructors keep the default ones
+ * and the setters keep the previous ones.
  */
 public class PasswordPolicy
 {
@@ -19,10 +18,19 @@ public class PasswordPolicy
     /** Whether a digit is required. */
     private boolean digitRequired;
 
+    /** Creates the default policy: at least 8 characters and no other rule. */
+    public PasswordPolicy()
+    {
+        minimumLength = 8;
+        uppercaseRequired = false;
+        lowercaseRequired = false;
+        digitRequired = false;
+    }
+
     /**
      * Creates a policy.
      *
-     * @param minimumLength the minimum length, not negative
+     * @param minimumLength the minimum length; if it is negative, the default is kept
      * @param uppercaseRequired whether an uppercase letter is required
      * @param lowercaseRequired whether a lowercase letter is required
      * @param digitRequired whether a digit is required
@@ -30,10 +38,29 @@ public class PasswordPolicy
     public PasswordPolicy(int minimumLength, boolean uppercaseRequired, boolean lowercaseRequired,
                           boolean digitRequired)
     {
+        this();
         setMinimumLength(minimumLength);
         this.uppercaseRequired = uppercaseRequired;
         this.lowercaseRequired = lowercaseRequired;
         this.digitRequired = digitRequired;
+    }
+
+    /**
+     * Copy constructor: creates a policy equal to other. If other is
+     * null, the result is the default policy.
+     *
+     * @param other the policy to copy
+     */
+    public PasswordPolicy(PasswordPolicy other)
+    {
+        this();
+        if (other != null)
+        {
+            minimumLength = other.minimumLength;
+            uppercaseRequired = other.uppercaseRequired;
+            lowercaseRequired = other.lowercaseRequired;
+            digitRequired = other.digitRequired;
+        }
     }
 
     /**

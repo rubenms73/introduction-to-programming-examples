@@ -14,5 +14,9 @@ public class Main
         System.out.println(first);
         System.out.println("Same ISBN: " + first.equals(sameIsbn));
         System.out.println("Different ISBN: " + first.equals(another));
+
+        // Default and copy constructors
+        System.out.println("Default book: " + new Book());
+        System.out.println("Copy of a null book: " + new Book((Book) null));
     }
 }

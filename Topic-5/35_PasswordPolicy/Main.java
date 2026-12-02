@@ -15,5 +15,9 @@ public class Main
         System.out.println("Abcdefg1: " + policy.isValid("Abcdefg1"));
         System.out.println("abcdefgh: " + policy.isValid("abcdefgh"));
         System.out.println("Ab1: " + policy.isValid("Ab1"));
+
+        // Default and copy constructors
+        System.out.println("Default policy: " + new PasswordPolicy());
+        System.out.println("Copy equals the policy: " + new PasswordPolicy(policy).equals(policy));
     }
 }

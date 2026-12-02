@@ -18,5 +18,10 @@ public class Main
         counter.reset();
         System.out.println("After reset: " + counter);
         System.out.println("Decrement at minimum accepted: " + counter.decrement());
+
+        // Default and copy constructors; invalid limits give the default counter
+        System.out.println("Default counter: " + new BoundedCounter());
+        System.out.println("Initial value out of range: " + new BoundedCounter(0, 5, 9));
+        System.out.println("Copy equals the counter: " + new BoundedCounter(counter).equals(counter));
     }
 }

@@ -1,8 +1,7 @@
 /**
  * A bank account with a holder and a balance that is never negative.
- * The constructor arguments must satisfy the preconditions of the
- * exercise. Invalid setter values leave the previous valid state
- * unchanged.
+ * Invalid values are ignored: the constructors keep the default ones
+ * and the setters keep the previous ones.
  */
 public class BankAccount
 {
@@ -12,16 +11,40 @@ public class BankAccount
     /** The balance in euros, never negative. */
     private double balance;
 
+    /** Creates the default account: holder "Unknown" and balance 0. */
+    public BankAccount()
+    {
+        holder = "Unknown";
+        balance = 0;
+    }
+
     /**
      * Creates an account.
      *
-     * @param holder the name of the holder, not null or empty
-     * @param initialBalance the initial balance, not negative
+     * @param holder the name of the holder; if it is null or empty, the default is kept
+     * @param initialBalance the initial balance; if it is negative, the default is kept
      */
     public BankAccount(String holder, double initialBalance)
     {
+        this();
         setHolder(holder);
         setBalance(initialBalance);
+    }
+
+    /**
+     * Copy constructor: creates an account equal to other. If other is
+     * null, the result is the default account.
+     *
+     * @param other the account to copy
+     */
+    public BankAccount(BankAccount other)
+    {
+        this();
+        if (other != null)
+        {
+            holder = other.holder;
+            balance = other.balance;
+        }
     }
 
     /**

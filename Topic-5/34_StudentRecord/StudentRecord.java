@@ -1,8 +1,7 @@
 /**
  * The record of a student with a theory mark and a lab mark.
- * The constructor arguments must satisfy the preconditions of the
- * exercise. Invalid setter values leave the previous valid state
- * unchanged.
+ * Invalid values are ignored: the constructors keep the default ones
+ * and the setters keep the previous ones.
  */
 public class StudentRecord
 {
@@ -15,18 +14,44 @@ public class StudentRecord
     /** The lab mark, from 0 to 10. */
     private double labMark;
 
+    /** Creates the default record: "Unknown" with both marks 0. */
+    public StudentRecord()
+    {
+        name = "Unknown";
+        theoryMark = 0;
+        labMark = 0;
+    }
+
     /**
      * Creates a record.
      *
-     * @param name the name, not null or empty
-     * @param theoryMark the theory mark, from 0 to 10
-     * @param labMark the lab mark, from 0 to 10
+     * @param name the name; if it is null or empty, the default is kept
+     * @param theoryMark the theory mark; outside 0 to 10, the default is kept
+     * @param labMark the lab mark; outside 0 to 10, the default is kept
      */
     public StudentRecord(String name, double theoryMark, double labMark)
     {
+        this();
         setName(name);
         setTheoryMark(theoryMark);
         setLabMark(labMark);
+    }
+
+    /**
+     * Copy constructor: creates a record equal to other. If other is
+     * null, the result is the default record.
+     *
+     * @param other the record to copy
+     */
+    public StudentRecord(StudentRecord other)
+    {
+        this();
+        if (other != null)
+        {
+            name = other.name;
+            theoryMark = other.theoryMark;
+            labMark = other.labMark;
+        }
     }
 
     /**

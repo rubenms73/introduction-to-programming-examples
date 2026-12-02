@@ -19,5 +19,9 @@ public class Main
                 + first.equals(new BankAccount("Alex", 85)));
         System.out.println("first equals second: " + first.equals(second));
         System.out.println("Excessive withdrawal accepted: " + first.withdraw(1000));
+
+        // Default and copy constructors
+        System.out.println("Default account: " + new BankAccount());
+        System.out.println("Copy of first: " + new BankAccount(first));
     }
 }

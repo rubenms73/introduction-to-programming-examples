@@ -28,5 +28,10 @@ public class Main
             System.out.printf("BMI: %.1f\n", unknown.bmi());
         else
             System.out.println("The BMI of a patient with unknown data cannot be calculated");
+
+        // Copy constructor
+        Patient copy = new Patient(ana);
+        copy.setWeight(65);
+        System.out.printf("Weight of ana after changing the copy: %.1f\n", ana.getWeight());
     }
 }

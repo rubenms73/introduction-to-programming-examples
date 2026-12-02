@@ -20,5 +20,10 @@ public class Main
                 + copy.equals(contact.getAddress()));
         contact.setAddress(copy);
         System.out.println("After explicitly updating the address: " + contact.getAddress());
+
+        // Default and copy constructors
+        System.out.println("Default card: " + new ContactCard());
+        ContactCard cardCopy = new ContactCard(contact);
+        System.out.println("Copy equals the card: " + cardCopy.equals(contact));
     }
 }

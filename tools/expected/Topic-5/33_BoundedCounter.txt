@@ -5,3 +5,6 @@ Increment at maximum accepted: false
 Counter[0..2] = 2
 After reset: Counter[0..2] = 0
 Decrement at minimum accepted: false
+Default counter: Counter[0..10] = 0
+Initial value out of range: Counter[0..10] = 0
+Copy equals the counter: true

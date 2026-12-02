@@ -3,3 +3,4 @@ BMI: 22.0
 Weight after setWeight(-70): 60.0
 Same membership number: true
 The BMI of a patient with unknown data cannot be calculated
+Weight of ana after changing the copy: 60.0

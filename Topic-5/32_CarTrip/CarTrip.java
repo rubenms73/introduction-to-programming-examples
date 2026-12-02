@@ -1,8 +1,7 @@
 /**
  * A car trip with its distance, the fuel used and the price of the fuel.
- * The constructor arguments must satisfy the preconditions of the
- * exercise. Invalid setter values leave the previous valid state
- * unchanged.
+ * Invalid values are ignored: the constructors keep the default ones
+ * and the setters keep the previous ones.
  */
 public class CarTrip
 {
@@ -15,18 +14,44 @@ public class CarTrip
     /** The price of the fuel, in euros per litre. */
     private double fuelCostPerLitre;
 
+    /** Creates the default trip: 0 km, 0 litres and a price of 0. */
+    public CarTrip()
+    {
+        kilometres = 0;
+        litres = 0;
+        fuelCostPerLitre = 0;
+    }
+
     /**
      * Creates a trip.
      *
-     * @param kilometres the distance, not negative
-     * @param litres the fuel used, not negative
-     * @param fuelCostPerLitre the price of the fuel, not negative
+     * @param kilometres the distance; if it is negative, the default is kept
+     * @param litres the fuel used; if it is negative, the default is kept
+     * @param fuelCostPerLitre the price of the fuel; if it is negative, the default is kept
      */
     public CarTrip(double kilometres, double litres, double fuelCostPerLitre)
     {
+        this();
         setKilometres(kilometres);
         setLitres(litres);
         setFuelCostPerLitre(fuelCostPerLitre);
+    }
+
+    /**
+     * Copy constructor: creates a trip equal to other. If other is
+     * null, the result is the default trip.
+     *
+     * @param other the trip to copy
+     */
+    public CarTrip(CarTrip other)
+    {
+        this();
+        if (other != null)
+        {
+            kilometres = other.kilometres;
+            litres = other.litres;
+            fuelCostPerLitre = other.fuelCostPerLitre;
+        }
     }
 
     /**

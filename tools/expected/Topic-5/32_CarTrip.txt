@@ -3,3 +3,5 @@ Equal to the same trip: true
 Total cost: 18.00 euros
 Consumption: 6.00 litres/100 km
 Cost: 0.09 euros/km
+Default trip: 0.0 km, 0.0 litres, 0.0 euro/litre
+Copy equals the trip: true

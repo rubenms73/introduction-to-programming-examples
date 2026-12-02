@@ -1,3 +1,5 @@
 Effective Java, by Joshua Bloch (2018) [ISBN: 9780134685991]
 Same ISBN: true
 Different ISBN: false
+Default book: Unknown, by Unknown (0) [ISBN: Unknown]
+Copy of a null book: Unknown, by Unknown (0) [ISBN: Unknown]

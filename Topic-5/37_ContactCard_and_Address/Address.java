@@ -1,8 +1,7 @@
 /**
  * A postal address.
- * The constructor arguments must satisfy the preconditions of the
- * exercise. Invalid setter values leave the previous valid state
- * unchanged.
+ * Invalid values are ignored: the constructors keep the default ones
+ * and the setters keep the previous ones.
  */
 public class Address
 {
@@ -15,28 +14,44 @@ public class Address
     /** The postal code. */
     private String postalCode;
 
+    /** Creates the default address: "Unknown" street, city and postal code. */
+    public Address()
+    {
+        street = "Unknown";
+        city = "Unknown";
+        postalCode = "Unknown";
+    }
+
     /**
      * Creates an address.
      *
-     * @param street the street, not null or empty
-     * @param city the city, not null or empty
-     * @param postalCode the postal code, not null or empty
+     * @param street the street; if it is null or empty, the default is kept
+     * @param city the city; if it is null or empty, the default is kept
+     * @param postalCode the postal code; if it is null or empty, the default is kept
      */
     public Address(String street, String city, String postalCode)
     {
+        this();
         setStreet(street);
         setCity(city);
         setPostalCode(postalCode);
     }
 
     /**
-     * Copy constructor: creates an address equal to other.
+     * Copy constructor: creates an address equal to other. If other is null,
+     * the result is the default address.
      *
-     * @param other the address to copy; it must not be null
+     * @param other the address to copy
      */
     public Address(Address other)
     {
-        this(other.street, other.city, other.postalCode);
+        this();
+        if (other != null)
+        {
+            street = other.street;
+            city = other.city;
+            postalCode = other.postalCode;
+        }
     }
 
     /**

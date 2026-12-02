@@ -47,6 +47,25 @@ public class Patient
     }
 
     /**
+     * Copy constructor: creates a patient equal to other. If other is null,
+     * the result is the patient whose data are unknown.
+     *
+     * @param other the patient to copy
+     */
+    public Patient(Patient other)
+    {
+        this();
+        if (other != null)
+        {
+            firstName = other.firstName;
+            lastName = other.lastName;
+            weight = other.weight;
+            height = other.height;
+            memberNumber = other.memberNumber;
+        }
+    }
+
+    /**
      * Returns the first name.
      *
      * @return the first name

@@ -1,8 +1,7 @@
 /**
  * A counter whose value always stays between a minimum and a maximum.
- * The constructor arguments must satisfy the preconditions of the
- * exercise. Invalid setter values leave the previous valid state
- * unchanged.
+ * Invalid values are ignored: the constructors keep the default ones
+ * and the setters keep the previous ones.
  */
 public class BoundedCounter
 {
@@ -15,19 +14,48 @@ public class BoundedCounter
     /** The current value, between minimum and maximum. */
     private int value;
 
+    /** Creates the default counter: from 0 to 10, with value 0. */
+    public BoundedCounter()
+    {
+        minimum = 0;
+        maximum = 10;
+        value = 0;
+    }
+
     /**
      * Creates a counter.
      *
      * @param minimum the smallest value allowed
      * @param maximum the largest value allowed
-     * @param initialValue the initial value, between minimum and maximum
+     * @param initialValue the initial value, between minimum and maximum;
+     *        otherwise the result is the default counter
      */
     public BoundedCounter(int minimum, int maximum, int initialValue)
     {
-        // Precondition: minimum <= initialValue <= maximum.
-        this.minimum = minimum;
-        this.maximum = maximum;
-        this.value = initialValue;
+        this();
+        if (minimum <= initialValue && initialValue <= maximum)
+        {
+            this.minimum = minimum;
+            this.maximum = maximum;
+            this.value = initialValue;
+        }
+    }
+
+    /**
+     * Copy constructor: creates a counter equal to other. If other is
+     * null, the result is the default counter.
+     *
+     * @param other the counter to copy
+     */
+    public BoundedCounter(BoundedCounter other)
+    {
+        this();
+        if (other != null)
+        {
+            minimum = other.minimum;
+            maximum = other.maximum;
+            value = other.value;
+        }
     }
 
     /**

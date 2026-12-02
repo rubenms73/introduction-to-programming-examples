@@ -1,8 +1,7 @@
 /**
  * A book identified by its ISBN.
- * The constructor arguments must satisfy the preconditions of the
- * exercise. Invalid setter values leave the previous valid state
- * unchanged.
+ * Invalid values are ignored: the constructors keep the default ones
+ * and the setters keep the previous ones.
  */
 public class Book
 {
@@ -15,23 +14,51 @@ public class Book
     /** The author. */
     private String author;
 
-    /** The year of publication, positive. */
+    /** The year of publication, positive, or 0 while it is unknown. */
     private int year;
+
+    /** Creates the default book: "Unknown" texts and year 0 (unknown). */
+    public Book()
+    {
+        isbn = "Unknown";
+        title = "Unknown";
+        author = "Unknown";
+        year = 0;
+    }
 
     /**
      * Creates a book.
      *
-     * @param isbn the ISBN, not null or empty
-     * @param title the title, not null or empty
-     * @param author the author, not null or empty
-     * @param year the year of publication, positive
+     * @param isbn the ISBN; if it is null or empty, the default is kept
+     * @param title the title; if it is null or empty, the default is kept
+     * @param author the author; if it is null or empty, the default is kept
+     * @param year the year of publication; if it is not positive, it stays 0
      */
     public Book(String isbn, String title, String author, int year)
     {
+        this();
         setIsbn(isbn);
         setTitle(title);
         setAuthor(author);
         setYear(year);
+    }
+
+    /**
+     * Copy constructor: creates a book equal to other. If other is
+     * null, the result is the default book.
+     *
+     * @param other the book to copy
+     */
+    public Book(Book other)
+    {
+        this();
+        if (other != null)
+        {
+            isbn = other.isbn;
+            title = other.title;
+            author = other.author;
+            year = other.year;
+        }
     }
 
     /**
