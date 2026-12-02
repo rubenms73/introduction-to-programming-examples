@@ -1,4 +1,5 @@
 Counter[0..2] = 1
+Equal to a counter with the same values: true
 Increment accepted: true
 Increment at maximum accepted: false
 Counter[0..2] = 2

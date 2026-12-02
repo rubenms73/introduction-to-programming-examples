@@ -15,6 +15,9 @@ public class Main
         System.out.println("Transfer accepted: " + first.transferTo(second, 40));
         System.out.println(first);
         System.out.println(second);
+        System.out.println("Equal to an account with the same data: "
+                + first.equals(new BankAccount("Alex", 85)));
+        System.out.println("first equals second: " + first.equals(second));
         System.out.println("Excessive withdrawal accepted: " + first.withdraw(1000));
     }
 }

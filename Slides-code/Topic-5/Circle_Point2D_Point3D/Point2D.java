@@ -84,6 +84,25 @@ public class Point2D
     }
 
     /**
+     * Two points are equal when they have the same coordinates.
+     *
+     * @param obj the object to compare with
+     * @return true if obj is a point with the same coordinates
+     */
+    @Override
+    public boolean equals(Object obj)
+    {
+        if (this == obj)
+            // The same object: it is equal to itself.
+            return true;
+        if (!(obj instanceof Point2D))
+            // null, or an object of another class.
+            return false;
+        Point2D other = (Point2D) obj;
+        return x == other.x && y == other.y;
+    }
+
+    /**
      * Returns the coordinates, for example "(3, 4)".
      *
      * @return the text that represents the point

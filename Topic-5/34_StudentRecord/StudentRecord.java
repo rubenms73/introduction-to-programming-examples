@@ -127,6 +127,32 @@ public class StudentRecord
     }
 
     /**
+     * Two records are equal when they have the same name and marks.
+     *
+     * @param obj the object to compare with
+     * @return true if obj is a record with the same name and marks
+     */
+    @Override
+    public boolean equals(Object obj)
+    {
+        if (this == obj)
+            // The same object: it is equal to itself.
+            return true;
+        if (!(obj instanceof StudentRecord))
+            // null, or an object of another class.
+            return false;
+        StudentRecord other = (StudentRecord) obj;
+        if (theoryMark != other.theoryMark || labMark != other.labMark)
+            return false;
+        if (name == null)
+            // No name: equal only if the other one has no name either.
+            return other.name == null;
+        else
+            // Compare the texts, not the references.
+            return name.equals(other.name);
+    }
+
+    /**
      * Returns the same text as report().
      *
      * @return the text that represents the record

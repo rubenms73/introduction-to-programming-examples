@@ -150,6 +150,28 @@ public class PasswordPolicy
     }
 
     /**
+     * Two policies are equal when they have the same rules.
+     *
+     * @param obj the object to compare with
+     * @return true if obj is a policy with the same rules
+     */
+    @Override
+    public boolean equals(Object obj)
+    {
+        if (this == obj)
+            // The same object: it is equal to itself.
+            return true;
+        if (!(obj instanceof PasswordPolicy))
+            // null, or an object of another class.
+            return false;
+        PasswordPolicy other = (PasswordPolicy) obj;
+        return minimumLength == other.minimumLength
+                && uppercaseRequired == other.uppercaseRequired
+                && lowercaseRequired == other.lowercaseRequired
+                && digitRequired == other.digitRequired;
+    }
+
+    /**
      * Returns the rules of the policy.
      *
      * @return the text that represents the policy

@@ -10,6 +10,8 @@ public class Main
     {
         PasswordPolicy policy = new PasswordPolicy(8, true, true, true);
         System.out.println(policy);
+        System.out.println("Equal to a policy without the digit rule: "
+                + policy.equals(new PasswordPolicy(8, true, true, false)));
         System.out.println("Abcdefg1: " + policy.isValid("Abcdefg1"));
         System.out.println("abcdefgh: " + policy.isValid("abcdefgh"));
         System.out.println("Ab1: " + policy.isValid("Ab1"));

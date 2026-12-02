@@ -130,6 +130,31 @@ public class Patient
     }
 
     /**
+     * Two patients are equal when they have the same membership number,
+     * which identifies the patient.
+     *
+     * @param obj the object to compare with
+     * @return true if obj is a patient with the same membership number
+     */
+    @Override
+    public boolean equals(Object obj)
+    {
+        if (this == obj)
+            // The same object: it is equal to itself.
+            return true;
+        if (!(obj instanceof Patient))
+            // null, or an object of another class.
+            return false;
+        Patient other = (Patient) obj;
+        if (memberNumber == null)
+            // No number: equal only if the other one has no number either.
+            return other.memberNumber == null;
+        else
+            // Compare the texts, not the references.
+            return memberNumber.equals(other.memberNumber);
+    }
+
+    /**
      * Returns the name and the membership number, for example
      * "Ana García (A-1024)".
      *

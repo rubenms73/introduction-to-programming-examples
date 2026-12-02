@@ -25,6 +25,8 @@ public class Main
         System.out.println("After copy.setX(10):");
         System.out.println("  c1:   " + c1);
         System.out.println("  copy: " + copy);
+        System.out.println("copy equals c1: " + copy.equals(c1));
+        System.out.println("new Circle(c1) equals c1: " + new Circle(c1).equals(c1));
 
         // Copy of null: the default circle
         Circle empty = new Circle((Circle) null);
@@ -39,5 +41,7 @@ public class Main
         Point3D q = new Point3D(p);
         q.setZ(7);
         System.out.println("After q.setZ(7), p: " + p + ", q: " + q);
+        System.out.println("q equals p: " + q.equals(p));
+        System.out.println("p equals (1, 2, 2): " + p.equals(new Point3D(1, 2, 2)));
     }
 }

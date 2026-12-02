@@ -144,6 +144,26 @@ public class Circle
     }
 
     /**
+     * Two circles are equal when they have the same centre and radius.
+     *
+     * @param obj the object to compare with
+     * @return true if obj is a circle with the same centre and radius
+     */
+    @Override
+    public boolean equals(Object obj)
+    {
+        if (this == obj)
+            // The same object: it is equal to itself.
+            return true;
+        if (!(obj instanceof Circle))
+            // null, or an object of another class.
+            return false;
+        Circle other = (Circle) obj;
+        // The centres are objects: they are compared with equals, not ==.
+        return centre.equals(other.centre) && radius == other.radius;
+    }
+
+    /**
      * Returns the centre and the radius, for example "Circle[centre=(3, 4), r=2]".
      *
      * @return the text that represents the circle

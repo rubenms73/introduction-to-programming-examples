@@ -137,6 +137,26 @@ public class BoundedCounter
     }
 
     /**
+     * Two counters are equal when they have the same limits and value.
+     *
+     * @param obj the object to compare with
+     * @return true if obj is a counter with the same limits and value
+     */
+    @Override
+    public boolean equals(Object obj)
+    {
+        if (this == obj)
+            // The same object: it is equal to itself.
+            return true;
+        if (!(obj instanceof BoundedCounter))
+            // null, or an object of another class.
+            return false;
+        BoundedCounter other = (BoundedCounter) obj;
+        return minimum == other.minimum && maximum == other.maximum
+                && value == other.value;
+    }
+
+    /**
      * Returns the limits and the value, for example "Counter[0..2] = 1".
      *
      * @return the text that represents the counter

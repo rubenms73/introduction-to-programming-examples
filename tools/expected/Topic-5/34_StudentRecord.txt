@@ -1,3 +1,4 @@
 Alex: 7.4 (PASS)
 Sam: 5.4 (FAIL)
+first equals second: false
 After updating the theory mark: Sam: 7.2 (PASS)

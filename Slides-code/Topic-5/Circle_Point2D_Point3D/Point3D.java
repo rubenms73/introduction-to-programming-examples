@@ -76,6 +76,27 @@ public class Point3D extends Point2D
     }
 
     /**
+     * Two points in space are equal when they have the same three
+     * coordinates.
+     *
+     * @param obj the object to compare with
+     * @return true if obj is a point in space with the same coordinates
+     */
+    @Override
+    public boolean equals(Object obj)
+    {
+        if (this == obj)
+            // The same object: it is equal to itself.
+            return true;
+        if (!(obj instanceof Point3D))
+            // null, or an object of another class.
+            return false;
+        Point3D other = (Point3D) obj;
+        // x and y are private in Point2D: its equals compares them.
+        return super.equals(other) && z == other.z;
+    }
+
+    /**
      * Returns the coordinates, for example "(1, 2, 2)".
      *
      * @return the text that represents the point

@@ -103,6 +103,45 @@ public class Address
     }
 
     /**
+     * Two addresses are equal when they have the same postal code, street
+     * and city.
+     *
+     * @param obj the object to compare with
+     * @return true if obj is an address with the same values
+     */
+    @Override
+    public boolean equals(Object obj)
+    {
+        if (this == obj)
+            // The same object: it is equal to itself.
+            return true;
+        if (!(obj instanceof Address))
+            // null, or an object of another class.
+            return false;
+        Address other = (Address) obj;
+        return sameText(postalCode, other.postalCode) && sameText(street, other.street)
+                && sameText(city, other.city);
+    }
+
+    /**
+     * Compares two texts that may be null, as equals does for each of the
+     * three values of the address.
+     *
+     * @param a a text, or null
+     * @param b another text, or null
+     * @return true if both are null or both hold the same text
+     */
+    private static boolean sameText(String a, String b)
+    {
+        if (a == null)
+            // No text: equal only if the other one has no text either.
+            return b == null;
+        else
+            // Compare the texts, not the references.
+            return a.equals(b);
+    }
+
+    /**
      * Returns the address on one line, for example
      * "1 Main Street, 33001 Oviedo".
      *

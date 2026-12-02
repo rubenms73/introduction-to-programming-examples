@@ -2,4 +2,6 @@ Deposit accepted: true
 Transfer accepted: true
 Alex: 85.0 euro
 Sam: 90.0 euro
+Equal to an account with the same data: true
+first equals second: false
 Excessive withdrawal accepted: false

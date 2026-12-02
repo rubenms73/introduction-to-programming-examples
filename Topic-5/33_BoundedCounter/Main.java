@@ -10,6 +10,8 @@ public class Main
     {
         BoundedCounter counter = new BoundedCounter(0, 2, 1);
         System.out.println(counter);
+        System.out.println("Equal to a counter with the same values: "
+                + counter.equals(new BoundedCounter(0, 2, 1)));
         System.out.println("Increment accepted: " + counter.increment());
         System.out.println("Increment at maximum accepted: " + counter.increment());
         System.out.println(counter);

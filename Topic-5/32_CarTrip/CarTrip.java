@@ -127,6 +127,27 @@ public class CarTrip
     }
 
     /**
+     * Two trips are equal when they have the same distance, fuel and
+     * fuel price.
+     *
+     * @param obj the object to compare with
+     * @return true if obj is a trip with the same values
+     */
+    @Override
+    public boolean equals(Object obj)
+    {
+        if (this == obj)
+            // The same object: it is equal to itself.
+            return true;
+        if (!(obj instanceof CarTrip))
+            // null, or an object of another class.
+            return false;
+        CarTrip other = (CarTrip) obj;
+        return kilometres == other.kilometres && litres == other.litres
+                && fuelCostPerLitre == other.fuelCostPerLitre;
+    }
+
+    /**
      * Returns the data of the trip.
      *
      * @return the text that represents the trip

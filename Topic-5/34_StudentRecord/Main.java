@@ -13,6 +13,7 @@ public class Main
         StudentRecord second = new StudentRecord("Sam", 3, 9);
         System.out.println(first.report());
         System.out.println(second.report());
+        System.out.println("first equals second: " + first.equals(second));
         second.setTheoryMark(6);
         System.out.println("After updating the theory mark: " + second.report());
     }

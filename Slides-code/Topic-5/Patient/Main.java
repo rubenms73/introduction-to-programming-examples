@@ -18,6 +18,10 @@ public class Main
         ana.setWeight(-70);
         System.out.printf("Weight after setWeight(-70): %.1f\n", ana.getWeight());
 
+        // The membership number identifies the patient
+        Patient same = new Patient("Ana", "García", 62, 1.65, "A-1024");
+        System.out.println("Same membership number: " + ana.equals(same));
+
         // Zero means unknown, so the caller checks it before calling bmi()
         Patient unknown = new Patient();
         if (unknown.getWeight() > 0 && unknown.getHeight() > 0)

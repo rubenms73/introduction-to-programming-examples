@@ -1,4 +1,5 @@
 Ana García (A-1024)
 BMI: 22.0
 Weight after setWeight(-70): 60.0
+Same membership number: true
 The BMI of a patient with unknown data cannot be calculated

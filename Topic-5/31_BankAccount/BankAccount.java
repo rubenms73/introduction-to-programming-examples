@@ -111,6 +111,32 @@ public class BankAccount
     }
 
     /**
+     * Two accounts are equal when they have the same holder and balance.
+     *
+     * @param obj the object to compare with
+     * @return true if obj is an account with the same holder and balance
+     */
+    @Override
+    public boolean equals(Object obj)
+    {
+        if (this == obj)
+            // The same object: it is equal to itself.
+            return true;
+        if (!(obj instanceof BankAccount))
+            // null, or an object of another class.
+            return false;
+        BankAccount other = (BankAccount) obj;
+        if (balance != other.balance)
+            return false;
+        if (holder == null)
+            // No holder: equal only if the other one has no holder either.
+            return other.holder == null;
+        else
+            // Compare the texts, not the references.
+            return holder.equals(other.holder);
+    }
+
+    /**
      * Returns the holder and the balance, for example "Alex: 85.0 euro".
      *
      * @return the text that represents the account

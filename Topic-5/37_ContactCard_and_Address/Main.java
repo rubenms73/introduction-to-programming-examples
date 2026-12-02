@@ -16,6 +16,8 @@ public class Main
         Address copy = contact.getAddress();
         copy.setCity("Aviles");
         System.out.println("After changing the returned copy: " + contact.getAddress());
+        System.out.println("The changed copy equals the stored address: "
+                + copy.equals(contact.getAddress()));
         contact.setAddress(copy);
         System.out.println("After explicitly updating the address: " + contact.getAddress());
     }
